@@ -419,6 +419,16 @@ func TestCDNGetRootDomain(t *testing.T) {
 			domain:   "my-cdn.example-test.com",
 			expected: "example-test.com",
 		},
+		{
+			name:     "多级公共后缀 com.cn",
+			domain:   "cdn.example.com.cn",
+			expected: "example.com.cn",
+		},
+		{
+			name:     "多级公共后缀 co.uk 的根域名",
+			domain:   "example.co.uk",
+			expected: "example.co.uk",
+		},
 	}
 
 	for _, tt := range tests {
