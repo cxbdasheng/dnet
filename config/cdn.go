@@ -2,6 +2,8 @@ package config
 
 import (
 	"strings"
+
+	"golang.org/x/net/publicsuffix"
 )
 
 type DCDNConfig struct {
@@ -27,9 +29,15 @@ type CDN struct {
 // 例如：test.example.com -> example.com
 //
 //	example.com -> example.com
+//	test.example.com.cn -> example.com.cn
 func (c *CDN) GetRootDomain() string {
 	if c.Domain == "" {
 		return ""
+	}
+
+	// 按公共后缀列表处理 com.cn、co.uk 等多级后缀
+	if root, err := publicsuffix.EffectiveTLDPlusOne(c.Domain); err == nil {
+		return root
 	}
 
 	parts := strings.Split(c.Domain, ".")

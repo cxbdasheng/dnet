@@ -43,6 +43,21 @@ func TestGetRootDomain(t *testing.T) {
 			domain:   "my-sub.example-site.io",
 			expected: "example-site.io",
 		},
+		{
+			name:     "多级公共后缀 com.cn",
+			domain:   "www.example.com.cn",
+			expected: "example.com.cn",
+		},
+		{
+			name:     "多级公共后缀 co.uk 的根域名",
+			domain:   "example.co.uk",
+			expected: "example.co.uk",
+		},
+		{
+			name:     "多级公共后缀的通配符域名",
+			domain:   "*.example.com.cn",
+			expected: "example.com.cn",
+		},
 	}
 
 	for _, tt := range tests {
@@ -86,6 +101,21 @@ func TestGetHostRecord(t *testing.T) {
 			name:     "四级域名",
 			domain:   "a.b.c.example.com",
 			expected: "a.b.c",
+		},
+		{
+			name:     "多级公共后缀 com.cn 的子域名",
+			domain:   "www.example.com.cn",
+			expected: "www",
+		},
+		{
+			name:     "多级公共后缀 co.uk 的根域名返回 @",
+			domain:   "example.co.uk",
+			expected: "@",
+		},
+		{
+			name:     "多级公共后缀的通配符域名",
+			domain:   "*.example.com.cn",
+			expected: "*",
 		},
 	}
 
