@@ -2,6 +2,8 @@ package config
 
 import (
 	"strings"
+
+	"github.com/cxbdasheng/dnet/helper"
 )
 
 type DCDNConfig struct {
@@ -27,19 +29,9 @@ type CDN struct {
 // 例如：test.example.com -> example.com
 //
 //	example.com -> example.com
+//	test.example.com.cn -> example.com.cn
 func (c *CDN) GetRootDomain() string {
-	if c.Domain == "" {
-		return ""
-	}
-
-	parts := strings.Split(c.Domain, ".")
-	if len(parts) <= 2 {
-		// 已经是根域名或无效域名
-		return c.Domain
-	}
-
-	// 返回最后两段作为根域名
-	return parts[len(parts)-2] + "." + parts[len(parts)-1]
+	return helper.RootDomain(c.Domain)
 }
 
 // Source 源站配置

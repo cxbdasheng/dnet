@@ -183,15 +183,9 @@ func (b *BaseDNSProvider) Init(group *config.DNSGroup, caches []*Cache) {
 
 // getRootDomain 从完整域名提取根域名
 // 例如: www.sub.example.com -> example.com
+// 例如: www.example.com.cn -> example.com.cn（按公共后缀列表处理 com.cn、co.uk 等多级后缀）
 func getRootDomain(domain string) string {
-	if strings.HasPrefix(domain, "*.") {
-		domain = domain[2:]
-	}
-	parts := strings.Split(domain, ".")
-	if len(parts) <= 2 {
-		return domain
-	}
-	return parts[len(parts)-2] + "." + parts[len(parts)-1]
+	return helper.RootDomain(domain)
 }
 
 // getHostRecord 从完整域名提取主机记录
@@ -199,11 +193,10 @@ func getRootDomain(domain string) string {
 // 例如: example.com -> @
 // 例如: *.example.com -> *
 func getHostRecord(domain string) string {
-	parts := strings.Split(domain, ".")
-	if len(parts) <= 2 {
-		return "@"
+	if host, ok := strings.CutSuffix(domain, "."+getRootDomain(domain)); ok && host != "" {
+		return host
 	}
-	return strings.Join(parts[:len(parts)-2], ".")
+	return "@"
 }
 
 // filterValidRecords 过滤 Value 不为空的有效记录
