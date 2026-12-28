@@ -3,7 +3,7 @@ package config
 import (
 	"strings"
 
-	"golang.org/x/net/publicsuffix"
+	"github.com/cxbdasheng/dnet/helper"
 )
 
 type DCDNConfig struct {
@@ -31,23 +31,7 @@ type CDN struct {
 //	example.com -> example.com
 //	test.example.com.cn -> example.com.cn
 func (c *CDN) GetRootDomain() string {
-	if c.Domain == "" {
-		return ""
-	}
-
-	// 按公共后缀列表处理 com.cn、co.uk 等多级后缀
-	if root, err := publicsuffix.EffectiveTLDPlusOne(c.Domain); err == nil {
-		return root
-	}
-
-	parts := strings.Split(c.Domain, ".")
-	if len(parts) <= 2 {
-		// 已经是根域名或无效域名
-		return c.Domain
-	}
-
-	// 返回最后两段作为根域名
-	return parts[len(parts)-2] + "." + parts[len(parts)-1]
+	return helper.RootDomain(c.Domain)
 }
 
 // Source 源站配置

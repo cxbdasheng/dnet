@@ -420,6 +420,21 @@ func TestCDNGetRootDomain(t *testing.T) {
 			expected: "example-test.com",
 		},
 		{
+			name:     "私有后缀 foo.duckdns.org",
+			domain:   "foo.duckdns.org",
+			expected: "duckdns.org",
+		},
+		{
+			name:     "私有后缀 *.foo.duckdns.org",
+			domain:   "*.foo.duckdns.org",
+			expected: "duckdns.org",
+		},
+		{
+			name:     "私有后缀 cdn.s3.amazonaws.com",
+			domain:   "cdn.s3.amazonaws.com",
+			expected: "amazonaws.com",
+		},
+		{
 			name:     "多级公共后缀 com.cn",
 			domain:   "cdn.example.com.cn",
 			expected: "example.com.cn",

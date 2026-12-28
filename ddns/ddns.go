@@ -8,7 +8,6 @@ import (
 
 	"github.com/cxbdasheng/dnet/config"
 	"github.com/cxbdasheng/dnet/helper"
-	"golang.org/x/net/publicsuffix"
 )
 
 const CacheTimesENV = "DDNS_CACHE_TIMES"
@@ -186,15 +185,7 @@ func (b *BaseDNSProvider) Init(group *config.DNSGroup, caches []*Cache) {
 // 例如: www.sub.example.com -> example.com
 // 例如: www.example.com.cn -> example.com.cn（按公共后缀列表处理 com.cn、co.uk 等多级后缀）
 func getRootDomain(domain string) string {
-	domain = strings.TrimPrefix(domain, "*.")
-	if root, err := publicsuffix.EffectiveTLDPlusOne(domain); err == nil {
-		return root
-	}
-	parts := strings.Split(domain, ".")
-	if len(parts) <= 2 {
-		return domain
-	}
-	return parts[len(parts)-2] + "." + parts[len(parts)-1]
+	return helper.RootDomain(domain)
 }
 
 // getHostRecord 从完整域名提取主机记录

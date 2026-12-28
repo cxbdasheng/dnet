@@ -44,6 +44,21 @@ func TestGetRootDomain(t *testing.T) {
 			expected: "example-site.io",
 		},
 		{
+			name:     "私有后缀 foo.duckdns.org",
+			domain:   "foo.duckdns.org",
+			expected: "duckdns.org",
+		},
+		{
+			name:     "私有后缀 *.foo.duckdns.org",
+			domain:   "*.foo.duckdns.org",
+			expected: "duckdns.org",
+		},
+		{
+			name:     "私有后缀 cdn.s3.amazonaws.com",
+			domain:   "cdn.s3.amazonaws.com",
+			expected: "amazonaws.com",
+		},
+		{
 			name:     "多级公共后缀 com.cn",
 			domain:   "www.example.com.cn",
 			expected: "example.com.cn",
@@ -101,6 +116,21 @@ func TestGetHostRecord(t *testing.T) {
 			name:     "四级域名",
 			domain:   "a.b.c.example.com",
 			expected: "a.b.c",
+		},
+		{
+			name:     "私有后缀 foo.duckdns.org",
+			domain:   "foo.duckdns.org",
+			expected: "foo",
+		},
+		{
+			name:     "私有后缀 *.foo.duckdns.org",
+			domain:   "*.foo.duckdns.org",
+			expected: "*.foo",
+		},
+		{
+			name:     "私有后缀 cdn.s3.amazonaws.com",
+			domain:   "cdn.s3.amazonaws.com",
+			expected: "cdn.s3",
 		},
 		{
 			name:     "多级公共后缀 com.cn 的子域名",
